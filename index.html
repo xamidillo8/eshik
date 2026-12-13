@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8 Sehrli Eshik — Matematika O‘yini</title>
+  <style>
+    /* =====================================================================
+       1. ASOSIY RANG VA DIZAYN SOZLAMALARI
+       ===================================================================== */
+    :root {
+      --bg-void: #050811;
+      --gold-1: #fef08a;
+      --gold-2: #f59e0b;
+      --gold-3: #b45309;
+      --gold-glow: rgba(245, 158, 11, 0.5);
+      --door-wood-main: linear-gradient(160deg, #5c240c 0%, #3b1405 55%, #220a02 100%);
+      --door-frame-bg: linear-gradient(180deg, #1e1b2e 0%, #0f0d1a 100%);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --error: #ef4444;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 60px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* =====================================================================
+       2. FON SAHNASI (ZARRALAR, YORUG‘LIK NURLARI VA POL TO‘RI)
+       ===================================================================== */
+    .scene-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.2) 0%, transparent 55%),
+        radial-gradient(circle at 15% 40%, rgba(56, 189, 248, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 85% 40%, rgba(168, 85, 247, 0.1) 0%, transparent 45%),
+        linear-gradient(180deg, #070b19 0%, #0b1124 60%, #04060d 100%);
+    }
+
+    .light-rays {
+      position: absolute;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140vw;
+      height: 90vh;
+      background: conic-gradient(
+        from 165deg at 50% 0%,
+        transparent 0deg,
+        rgba(253, 224, 71, 0.06) 10deg,
+        transparent 20deg,
+        rgba(253, 224, 71, 0.08) 30deg,
+        transparent 40deg
+      );
+      pointer-events: none;
+      filter: blur(8px);
+    }
+
+    .floor-grid {
+      position: absolute;
+      bottom: -30%;
+      left: -50%;
+      right: -50%;
+      height: 65vh;
+      background-image:
+        linear-gradient(to right, rgba(251, 191, 36, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(251, 191, 36, 0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      transform: perspective(500px) rotateX(68deg);
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 10%, transparent 90%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.9) 10%, transparent 90%);
+      pointer-events: none;
+    }
+
+    .particles-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 70%, transparent 100%);
+      box-shadow: 0 0 10px #fbbf24;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.4);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.85;
+      }
+      80% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================================
+       3. YUQORI SARLAVHA VA BALLAR PANELI
+       ===================================================================== */
+    header {
+      text-align: center;
+      max-width: 820px;
+      width: 100%;
+      margin-bottom: 38px;
+      z-index: 2;
+    }
+
+    .badge-top {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: var(--gold-1);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 900;
+      background: linear-gradient(180deg, #ffffff 0%, #fde68a 45%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(245, 158, 11, 0.35));
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      margin-bottom: 22px;
+    }
+
+    .scoreboard {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 12px 26px;
+      border-radius: 50px;
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .score-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .score-badge {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(217, 119, 6, 0.25));
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--gold-1);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-weight: 800;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .reset-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+
+    .reset-btn:hover {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: var(--gold-1);
+      color: var(--gold-1);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       4. 8 TA ESHIK TO‘RI VA 3D OCHILISH ESHIK DIZAYNI
+       ===================================================================== */
+    .doors-stage {
+      max-width: 1120px;
+      width: 100%;
+      z-index: 2;
+    }
+
+    .doors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      padding: 12px;
+    }
+
+    @media (max-width: 920px) {
+      .doors-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 540px;
+        margin: 0 auto;
+        gap: 26px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .doors-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+
+    /* Eshikning tosh va oltin bezakli ramkasi */
+    .door-wrapper {
+      position: relative;
+      aspect-ratio: 3 / 4.5;
+      background: var(--door-frame-bg);
+      border-radius: 22px 22px 6px 6px;
+      padding: 14px 14px 0 14px;
+      border: 2px solid rgba(251, 191, 36, 0.28);
+      box-shadow:
+        0 22px 45px rgba(0, 0, 0, 0.85),
+        0 0 0 4px #090d16,
+        0 0 0 5px rgba(251, 191, 36, 0.15),
+        inset 0 4px 12px rgba(255, 255, 255, 0.12);
+      perspective: 1100px; /* Faqat eshik panjarasining 3D aylanishi uchun */
+      cursor: pointer;
+      transition:
+        transform 0.35s var(--ease-smooth),
+        box-shadow 0.4s ease,
+        border-color 0.35s ease;
+      user-select: none;
+    }
+
+    /* Sichqoncha borganda tekis ko‘tarilish va yorishish (g‘alati qiyshayishsiz) */
+    .door-wrapper:hover {
+      transform: translateY(-6px);
+      border-color: rgba(253, 224, 71, 0.8);
+      box-shadow:
+        0 28px 55px rgba(0, 0, 0, 0.9),
+        0 0 32px var(--gold-glow),
+        inset 0 4px 14px rgba(255, 255, 255, 0.22);
+    }
+
+    .door-arch-crown {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54%;
+      height: 18px;
+      background: linear-gradient(180deg, #fde68a, #b45309);
+      border-radius: 12px 12px 2px 2px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7);
+      border: 1px solid #fef3c7;
+      z-index: 4;
+    }
+
+    /* Eshik ichkarisidagi yorug‘lik portali */
+    .door-portal {
+      position: absolute;
+      inset: 14px 14px 0 14px;
+      border-radius: 12px 12px 0 0;
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fef08a 35%, #f59e0b 75%, #451a03 100%);
+      opacity: 0.14;
+      transition: opacity 0.65s ease, box-shadow 0.65s ease;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .portal-ring {
+      width: 72%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 3px dashed rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 25px #fff, inset 0 0 20px #fef08a;
+      animation: spinPortal 8s linear infinite;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    @keyframes spinPortal {
+      to { transform: rotate(360deg); }
+    }
+
+    .door-wrapper.is-open .door-portal {
+      opacity: 1;
+      box-shadow:
+        inset 0 0 40px #ffffff,
+        0 0 55px rgba(253, 224, 71, 0.85);
+    }
+
+    .door-wrapper.is-open .portal-ring {
+      opacity: 1;
+    }
+
+    /* Eshikning 3D aylanib ochiladigan panjarasi */
+    .door-leaf {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--door-wood-main);
+      border-radius: 12px 12px 0 0;
+      transform-origin: left center;
+      transform: rotateY(0deg);
+      transition: transform 0.75s var(--ease-smooth), filter 0.35s ease;
+      box-shadow:
+        inset 0 0 22px rgba(0, 0, 0, 0.75),
+        4px 0 14px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 14px 16px;
+      border: 2px solid #92400e;
+      border-bottom: none;
+    }
+
+    .door-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px 10px 0 0;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.14) 45%,
+        rgba(253, 224, 71, 0.2) 50%,
+        transparent 75%
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .door-wrapper:hover .door-sheen {
+      opacity: 1;
+    }
+
+    .door-wrapper:hover .door-leaf {
+      filter: brightness(1.1);
+    }
+
+    .door-wrapper.is-open .door-leaf {
+      transform: rotateY(-108deg);
+    }
+
+    .door-panel-top,
+    .door-panel-bottom {
+      width: 84%;
+      border: 2px solid rgba(251, 191, 36, 0.32);
+      background: linear-gradient(145deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.03));
+      border-radius: 10px;
+      box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.7),
+        0 1px 0 rgba(251, 191, 36, 0.2);
+    }
+
+    .door-panel-top {
+      height: 38%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .door-panel-bottom {
+      height: 44%;
+      position: relative;
+    }
+
+    .door-panel-bottom::after {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.18);
+      border-radius: 6px;
+    }
+
+    .door-number {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fef9c3 0%, #fbbf24 45%, #b45309 100%);
+      color: #271003;
+      font-size: 1.55rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.7),
+        0 0 14px rgba(251, 191, 36, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      border: 2px solid #fef3c7;
+      transition: transform 0.3s var(--ease-smooth);
+    }
+
+    .door-wrapper:hover .door-number {
+      transform: scale(1.06);
+    }
+
+    .door-handle {
+      position: absolute;
+      right: 12px;
+      top: 52%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 32px;
+      background: linear-gradient(180deg, #fef08a, #d97706, #78350f);
+      border-radius: 8px;
+      box-shadow: -3px 5px 10px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .door-handle::after {
+      content: '';
+      position: absolute;
+      right: 3px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 7px;
+      background: linear-gradient(90deg, #fde68a, #f59e0b);
+      border-radius: 6px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    .door-threshold {
+      position: absolute;
+      bottom: -8px;
+      left: -6px;
+      right: -6px;
+      height: 11px;
+      background: linear-gradient(180deg, #64748b 0%, #334155 60%, #1e293b 100%);
+      border-radius: 4px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .door-status {
+      position: absolute;
+      top: -12px;
+      right: -10px;
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 20px;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.4s var(--ease-smooth);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .door-wrapper.completed .door-status {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* =====================================================================
+       5. SAVOL OYNASI (GLASSMORPHISM + POP-OUT ANIMATSIYASI)
+       ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 15, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-container {
+      background: linear-gradient(165deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.98) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 24px;
+      max-width: 660px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow:
+        0 35px 80px rgba(0, 0, 0, 0.9),
+        0 0 50px rgba(245, 158, 11, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transform: scale(0.65) translateY(60px);
+      opacity: 0;
+      transition:
+        transform 0.55s var(--ease-smooth),
+        opacity 0.45s ease;
+      overflow: hidden;
+    }
+
+    .modal-overlay.active .modal-container {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 26px;
+      background: rgba(9, 13, 24, 0.75);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+    }
+
+    .modal-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #fef08a, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.35rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .close-btn:hover {
+      background: var(--error);
+      border-color: var(--error);
+      transform: rotate(90deg) scale(1.08);
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* =====================================================================
+       6. SAVOL KARTOCHKASI VA JAVOB VARIANTLARI
+       ===================================================================== */
+    .question-card {
+      background: rgba(9, 14, 26, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      transform: translateY(28px) scale(0.95);
+      animation: cardPopIn 0.55s var(--ease-smooth) forwards;
+    }
+
+    @keyframes cardPopIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      color: #f8fafc;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 540px) {
+      .options-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-btn {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      border-bottom: 4px solid rgba(15, 23, 42, 0.95);
+      color: var(--text-main);
+      padding: 14px 18px;
+      border-radius: 14px;
+      text-align: left;
+      font-size: 1.02rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-smooth);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--gold-2);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.16) 0%, rgba(30, 41, 59, 0.95) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(245, 158, 11, 0.2);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(1px);
+      border-bottom-width: 2px;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.28) 0%, rgba(6, 78, 59, 0.65) 100%);
+      border-color: var(--success);
+      border-bottom-color: #047857;
+      color: #a7f3d0;
+      font-weight: 700;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.35);
+      animation: bounceSuccess 0.55s var(--ease-smooth);
+    }
+
+    @keyframes bounceSuccess {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.06); }
+      70% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+
+    .option-btn.wrong {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.28) 0%, rgba(127, 29, 29, 0.65) 100%);
+      border-color: var(--error);
+      border-bottom-color: #b91c1c;
+      color: #fecaca;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+      animation: shakeError 0.45s ease;
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .explanation-box {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .explanation-box.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .explanation-box.is-correct {
+      background: rgba(16, 185, 129, 0.14);
+      border-left: 4px solid var(--success);
+      color: #d1fae5;
+    }
+
+    .explanation-box.is-wrong {
+      background: rgba(239, 68, 68, 0.14);
+      border-left: 4px solid var(--error);
+      color: #fee2e2;
+    }
+
+    .empty-message {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 1.15rem;
+    }
+
+    .modal-footer {
+      padding: 16px 26px;
+      background: rgba(9, 13, 24, 0.75);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .door-score-info {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .back-doors-btn {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 50%, #d97706 100%);
+      color: #1e1002;
+      border: none;
+      border-bottom: 3px solid #92400e;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .back-doors-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.5);
+    }
+
+    .back-doors-btn:active {
+      transform: translateY(1px);
+      border-bottom-width: 1px;
+    }
+
+    /* =====================================================================
+       7. HARAKATNI KAMAYTIRISH SOZLAMASI (PREFERS-REDUCED-MOTION)
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .particle {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FON SAHNASI -->
+  <div class="scene-backdrop" aria-hidden="true">
+    <div class="light-rays"></div>
+    <div class="floor-grid"></div>
+    <div class="particles-layer" id="particlesLayer"></div>
+  </div>
+
+  <!-- YUQORI SARLAVHA VA BALLAR PANELI -->
+  <header>
+    <span class="badge-top">Interaktiv 3D Kvest</span>
+    <h1>8 Sehrli Eshik — Matematika</h1>
+    <p class="subtitle">Eshikni bosing, uni 3D animatsiya bilan oching va ichidagi masalani yeching!</p>
+    <div class="scoreboard">
+      <div class="score-item">
+        <span>Umumiy ball:</span>
+        <span class="score-badge" id="totalScoreDisplay">0 / 0</span>
+      </div>
+      <div class="score-item">
+        <span>Bajarilgan eshiklar:</span>
+        <span class="score-badge" id="completedDoorsDisplay">0 / 8</span>
+      </div>
+      <button class="reset-btn" id="resetGameBtn" title="Barcha natijalarni noldan boshlash">Qayta boshlash</button>
+    </div>
+  </header>
+
+  <!-- 8 TA ESHIK SAHNASI -->
+  <main class="doors-stage">
+    <div class="doors-grid" id="doorsGrid"></div>
+  </main>
+
+  <!-- SAVOL OYNASI (MODAL) -->
+  <div class="modal-overlay" id="questionModal" role="dialog" aria-modal="true">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">1-eshik savoli</div>
+        <button class="close-btn" id="closeModalBtn" aria-label="Yopish">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <div class="door-score-info" id="doorScoreInfo">Ushbu eshik natijasi: 0 / 0</div>
+        <button class="back-doors-btn" id="footerCloseBtn">Eshikni yopish</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       SHU YERDAN SAVOLLARNI O‘ZGARTIRISHINGIZ MUMKIN (MA'LUMOTLAR BLOKI)
+       Har bir eshik (1 dan 8 gacha) uchun savollar ro‘yxati.
+       togriJavob: 0 = A, 1 = B, 2 = C, 3 = D
+       ===================================================================== */
+    const ESHIK_SAVOLLARI = {
+      1: [
+        {
+          savol: "|2x - 7| = 11 tenglama ildizlarining ko‘paytmasini toping.",
+          variantlar: ["18", "-18", "-14", "9"],
+          togriJavob: 1, // B variant
+          izoh: "2x - 7 = 11 → x₁ = 9; 2x - 7 = -11 → x₂ = -2. Ko‘paytmasi: 9 × (-2) = -18."
+        }
+      ],
+      2: [
+        {
+          savol: "Agar x + 1/x = 5 bo‘lsa, x² + 1/x² ning qiymatini toping.",
+          variantlar: ["25", "27", "23", "21"],
+          togriJavob: 2, // C variant
+          izoh: "(x + 1/x)² = x² + 2 + 1/x² = 25 → x² + 1/x² = 25 - 2 = 23."
+        }
+      ],
+      3: [
+        {
+          savol: "Katetlari 9 sm va 12 sm bo‘lgan to‘g‘ri burchakli uchburchakning gipotenuzasiga tushirilgan balandligini toping.",
+          variantlar: ["6.4 sm", "7.5 sm", "8 sm", "7.2 sm"],
+          togriJavob: 3, // D variant
+          izoh: "Gipotenuza c = √(9² + 12²) = 15 sm. Balandlik h = (a · b) / c = (9 × 12) / 15 = 7.2 sm."
+        }
+      ],
+      4: [
+        {
+          savol: "150 kg yangi uzilgan meva tarkibida 80% suv bor. Quritilgandan so‘ng suv 25% qoldi. Quruq meva necha kg bo‘ladi?",
+          variantlar: ["30 kg", "40 kg", "45 kg", "50 kg"],
+          togriJavob: 1, // B variant
+          izoh: "Quruq modda o‘zgarmaydi: 150 × 20% = 30 kg. Quruq mevada bu 75% ni tashkil etadi: 30 ÷ 0.75 = 40 kg."
+        }
+      ],
+      5: [
+        {
+          savol: "Hovuzga birinchi quvur 4 soatda suv to‘ldiradi, ikkinchi quvur 6 soatda bo‘shatadi. Ikkalasi birga ochilsa, bo‘sh hovuz qancha vaqtda to‘ladi?",
+          variantlar: ["10 soat", "8 soat", "12 soat", "2.4 soat"],
+          togriJavob: 2, // C variant
+          izoh: "1 soatda to‘lish ulushi: 1/4 - 1/6 = 1/12. Demak hovuz 12 soatda to‘ladi."
+        }
+      ],
+      6: [
+        {
+          savol: "√(12 + √(13 + √9)) ifodaning qiymatini hisoblang.",
+          variantlar: ["5", "3", "6", "4"],
+          togriJavob: 3, // D variant
+          izoh: "√9 = 3; 13 + 3 = 16 → √16 = 4; 12 + 4 = 16 → √16 = 4."
+        }
+      ],
+      7: [
+        {
+          savol: "Avtomobil yo‘lning birinchi yarmini 60 km/soat, ikkinchi yarmini 40 km/soat tezlik bilan bosib o‘tdi. Butun yo‘ldagi o‘rtacha tezlikni toping.",
+          variantlar: ["48 km/soat", "50 km/soat", "52 km/soat", "45 km/soat"],
+          togriJavob: 0, // A variant
+          izoh: "O‘rtacha tezlik: (2 × 60 × 40) / (60 + 40) = 4800 / 100 = 48 km/soat."
+        }
+      ],
+      8: [
+        {
+          savol: "7¹⁰⁰ sonining oxirgi raqami qaysi raqam bilan tugaydi?",
+          variantlar: ["7", "1", "9", "3"],
+          togriJavob: 1, // B variant
+          izoh: "7 darajalarining oxirgi raqami har 4 qadamda takrorlanadi: 7, 9, 3, 1. 100 soni 4 ga qoldiqsiz bo‘lingani uchun oxirgi raqam 1 bo‘ladi."
+        }
+      ]
+    };
+
+    /* =====================================================================
+       ASOSIY DASTUR MANTIQI
+       ===================================================================== */
+    const TOTAL_DOORS = 8;
+    const doorsGrid = document.getElementById('doorsGrid');
+    const particlesLayer = document.getElementById('particlesLayer');
+    const questionModal = document.getElementById('questionModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const doorScoreInfo = document.getElementById('doorScoreInfo');
+    const totalScoreDisplay = document.getElementById('totalScoreDisplay');
+    const completedDoorsDisplay = document.getElementById('completedDoorsDisplay');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const footerCloseBtn = document.getElementById('footerCloseBtn');
+    const resetGameBtn = document.getElementById('resetGameBtn');
+
+    let userAnswers = {};
+    let activeDoorNumber = null;
+    let openDoorTimer = null;
+
+    function createParticles() {
+      const count = 26;
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 4 + 2;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.animationDuration = `${Math.random() * 10 + 8}s`;
+        p.style.animationDelay = `${Math.random() * 8}s`;
+        particlesLayer.appendChild(p);
+      }
+    }
+
+    function renderDoors() {
+      doorsGrid.innerHTML = '';
+
+      for (let i = 1; i <= TOTAL_DOORS; i++) {
+        const doorWrapper = document.createElement('div');
+        doorWrapper.className = 'door-wrapper';
+        doorWrapper.dataset.door = i;
+        doorWrapper.setAttribute('role', 'button');
+        doorWrapper.setAttribute('tabindex', '0');
+        doorWrapper.setAttribute('aria-label', `${i}-eshikni ochish`);
+
+        doorWrapper.innerHTML = `
+          <div class="door-arch-crown"></div>
+          <span class="door-status">✓ Bajarildi</span>
+          <div class="door-portal">
+            <div class="portal-ring"></div>
+          </div>
+          <div class="door-leaf">
+            <div class="door-sheen"></div>
+            <div class="door-panel-top">
+              <div class="door-number">${i}</div>
+            </div>
+            <div class="door-panel-bottom"></div>
+            <div class="door-handle"></div>
+          </div>
+          <div class="door-threshold"></div>
+        `;
+
+        doorWrapper.addEventListener('click', () => handleDoorClick(i, doorWrapper));
+        doorWrapper.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleDoorClick(i, doorWrapper);
+          }
+        });
+
+        doorsGrid.appendChild(doorWrapper);
+      }
+
+      updateScoreboard();
+    }
+
+    function handleDoorClick(doorNum, doorElement) {
+      if (activeDoorNumber !== null) return;
+      activeDoorNumber = doorNum;
+
+      doorElement.classList.add('is-open');
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const delay = prefersReduced ? 10 : 420;
+
+      openDoorTimer = setTimeout(() => {
+        openQuestionModal(doorNum);
+      }, delay);
+    }
+
+    function openQuestionModal(doorNum) {
+      modalTitle.textContent = `${doorNum}-eshik savoli`;
+      modalBody.innerHTML = '';
+      modalBody.scrollTop = 0;
+
+      const questions = ESHIK_SAVOLLARI[doorNum];
+
+      if (!Array.isArray(questions) || questions.length === 0) {
+        modalBody.innerHTML = `<div class="empty-message">Bu eshikda hozircha savol yo‘q.</div>`;
+        doorScoreInfo.textContent = `Ushbu eshikda savol mavjud emas`;
+      } else {
+        questions.forEach((q, qIndex) => {
+          const card = document.createElement('div');
+          card.className = 'question-card';
+          card.style.animationDelay = `${qIndex * 110}ms`;
+
+          const answerKey = `${doorNum}-${qIndex}`;
+          const savedChoice = userAnswers[answerKey];
+          const isAnswered = savedChoice !== undefined;
+
+          const qText = document.createElement('div');
+          qText.className = 'question-text';
+          qText.textContent = q.savol;
+          card.appendChild(qText);
+
+          const optionsDiv = document.createElement('div');
+          optionsDiv.className = 'options-list';
+
+          const explanationDiv = document.createElement('div');
+          explanationDiv.className = 'explanation-box';
+
+          q.variantlar.forEach((optText, optIndex) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.type = 'button';
+
+            const letter = String.fromCharCode(65 + optIndex); // A, B, C, D
+            btn.textContent = `${letter}) ${optText}`;
+
+            if (isAnswered) {
+              btn.disabled = true;
+              if (optIndex === q.togriJavob) {
+                btn.classList.add('correct');
+              } else if (optIndex === savedChoice) {
+                btn.classList.add('wrong');
+              }
+            }
+
+            btn.addEventListener('click', () => {
+              handleOptionSelect(doorNum, qIndex, optIndex, q, optionsDiv, explanationDiv);
+            });
+
+            optionsDiv.appendChild(btn);
+          });
+
+          if (isAnswered) {
+            const wasCorrect = savedChoice === q.togriJavob;
+            explanationDiv.textContent = (wasCorrect ? "To‘g‘ri! " : "Noto‘g‘ri! ") + (q.izoh || "");
+            explanationDiv.classList.add('visible', wasCorrect ? 'is-correct' : 'is-wrong');
+          }
+
+          card.appendChild(optionsDiv);
+          card.appendChild(explanationDiv);
+          modalBody.appendChild(card);
+        });
+
+        updateDoorFooterScore(doorNum);
+      }
+
+      questionModal.classList.add('active');
+    }
+
+    function handleOptionSelect(doorNum, qIndex, selectedIdx, questionObj, optionsContainer, explanationEl) {
+      const answerKey = `${doorNum}-${qIndex}`;
+      if (userAnswers[answerKey] !== undefined) return;
+
+      userAnswers[answerKey] = selectedIdx;
+      const isCorrect = selectedIdx === questionObj.togriJavob;
+      const buttons = optionsContainer.querySelectorAll('.option-btn');
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === questionObj.togriJavob) {
+          btn.classList.add('correct');
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.classList.add('wrong');
+        }
+      });
+
+      explanationEl.textContent = (isCorrect ? "To‘g‘ri! " : "Noto‘g‘ri! ") + (questionObj.izoh || "");
+      explanationEl.classList.add('visible', isCorrect ? 'is-correct' : 'is-wrong');
+
+      updateDoorFooterScore(doorNum);
+      updateScoreboard();
+    }
+
+    function closeQuestionModal() {
+      if (activeDoorNumber === null) return;
+      clearTimeout(openDoorTimer);
+
+      questionModal.classList.remove('active');
+
+      const currentDoorEl = document.querySelector(`.door-wrapper[data-door="${activeDoorNumber}"]`);
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      setTimeout(() => {
+        if (currentDoorEl) {
+          currentDoorEl.classList.remove('is-open');
+        }
+        activeDoorNumber = null;
+      }, prefersReduced ? 10 : 220);
+    }
+
+    function updateScoreboard() {
+      let totalQuestions = 0;
+      let totalCorrect = 0;
+      let completedDoors = 0;
+
+      for (let doorNum = 1; doorNum <= TOTAL_DOORS; doorNum++) {
+        const questions = ESHIK_SAVOLLARI[doorNum];
+        const doorEl = document.querySelector(`.door-wrapper[data-door="${doorNum}"]`);
+
+        if (Array.isArray(questions) && questions.length > 0) {
+          totalQuestions += questions.length;
+          let answeredInDoor = 0;
+
+          questions.forEach((q, qIdx) => {
+            const ans = userAnswers[`${doorNum}-${qIdx}`];
+            if (ans !== undefined) {
+              answeredInDoor++;
+              if (ans === q.togriJavob) {
+                totalCorrect++;
+              }
+            }
+          });
+
+          if (answeredInDoor === questions.length) {
+            completedDoors++;
+            if (doorEl) doorEl.classList.add('completed');
+          } else {
+            if (doorEl) doorEl.classList.remove('completed');
+          }
+        }
+      }
+
+      totalScoreDisplay.textContent = `${totalCorrect} / ${totalQuestions}`;
+      completedDoorsDisplay.textContent = `${completedDoors} / ${TOTAL_DOORS}`;
+    }
+
+    function updateDoorFooterScore(doorNum) {
+      const questions = ESHIK_SAVOLLARI[doorNum] || [];
+      let correctCount = 0;
+      questions.forEach((q, idx) => {
+        if (userAnswers[`${doorNum}-${idx}`] === q.togriJavob) {
+          correctCount++;
+        }
+      });
+      doorScoreInfo.textContent = `Ushbu eshik natijasi: ${correctCount} / ${questions.length}`;
+    }
+
+    closeModalBtn.addEventListener('click', closeQuestionModal);
+    footerCloseBtn.addEventListener('click', closeQuestionModal);
+    questionModal.addEventListener('click', (e) => {
+      if (e.target === questionModal) closeQuestionModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && questionModal.classList.contains('active')) {
+        closeQuestionModal();
+      }
+    });
+
+    resetGameBtn.addEventListener('click', () => {
+      userAnswers = {};
+      updateScoreboard();
+      if (activeDoorNumber !== null) {
+        openQuestionModal(activeDoorNumber);
+      }
+    });
+
+    createParticles();
+    renderDoors();
+  </script>
+</body>
+</html>

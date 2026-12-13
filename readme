@@ -1,0 +1,33 @@
+# 8 Sehrli Eshik — Interaktiv Matematika Veb-sayti
+
+Ushbu loyiha bitta `index.html` faylidan iborat interaktiv o‘quv veb-sayti bo‘lib, unda **1 dan 8 gacha** raqamlangan 3D eshiklar va har bir eshik ichida yashiringan murakkab matematika savollari mavjud. Tashqi kutubxonalar va internetsiz ishlaydi.
+
+---
+
+## Asosiy imkoniyatlar
+* **8 ta 3D eshik:** `perspective` va `rotateY` yordamida ochilish animatsiyasi, sichqoncha yaqinlashganda (hover) yorishish va ko‘tarilish effekti, eshik ortidan yorug‘lik chiqishi.
+* **Savollar animatsiyasi:** Eshik ochilganda savollar kartochkasi kattalashib (`scale`), pastdan yuqoriga (`translateY`) va silliq (`opacity`) paydo bo‘ladi; bir nechta savol bo‘lsa, ketma-ket (`stagger`) chiqadi.
+* **Darhol tekshirish va izoh:** To‘g‘ri javobda yashil rang va sakrash (`bounce`), noto‘g‘ri javobda qizil rang va titrash (`shake`) effekti hamda tushuntirish izohi ko‘rsatiladi.
+* **Ball hisobi va holat:** Umumiy to‘g‘ri javoblar soni, ochilgan/bajarilgan eshiklar hisobi va **Qayta boshlash** tugmasi mavjud.
+* **Moslashuvchanlik (Responsive) va xavfsizlik:** Telefon, planshet va kompyuter ekranlariga mos; `prefers-reduced-motion` tizim sozlamasini qo‘llab-quvvatlaydi.
+
+---
+
+## Savollarni qayerda va qanday o‘zgartirish mumkin?
+
+Barcha savollar kodning boshidagi **`ESHIK_SAVOLLARI`** obyektida saqlanadi. Boshqa HTML, CSS yoki JS qismlariga tegish shart emas.
+
+### 1. Savol tuzilishi
+Har bir eshik raqami (`1` dan `8` gacha) massivga ega. Massiv ichidagi har bir savol quyidagi maydonlardan tashkil topadi:
+
+```javascript
+const ESHIK_SAVOLLARI = {
+  1: [
+    {
+      savol: "Savol matni shu yerga yoziladi",
+      variantlar: ["1-variant", "2-variant", "3-variant", "4-variant"],
+      togriJavob: 0, // 0 = 1-variant, 1 = 2-variant, 2 = 3-variant, 3 = 4-variant
+      izoh: "Javob tanlangandan keyin chiqadigan tushuntirish"
+    }
+  ]
+};
