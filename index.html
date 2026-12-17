@@ -617,19 +617,39 @@
     }
 
     .close-btn {
+      position: relative;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.15);
       color: var(--text-main);
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      font-size: 1.35rem;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
+      padding: 0;
       transition: all 0.25s ease;
       flex-shrink: 0;
+    }
+
+    .close-btn::before,
+    .close-btn::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 15px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .close-btn::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    .close-btn::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
     }
 
     .close-btn:hover {
@@ -647,7 +667,7 @@
     }
 
     /* =====================================================================
-       6. SAVOL KARTOCHKASI VA JAVOB VARIANTLARI
+       6. SAVOL KARTOCHKASI, JAVOB VARIANTLARI VA YECHIM RASMI
        ===================================================================== */
     .question-card {
       background: rgba(9, 14, 26, 0.74);
@@ -671,8 +691,9 @@
       font-size: clamp(1rem, 2.8vw, 1.1rem);
       font-weight: 600;
       margin-bottom: 16px;
-      line-height: 1.55;
+      line-height: 1.65;
       color: #f8fafc;
+      white-space: pre-line;
     }
 
     .options-list {
@@ -764,6 +785,142 @@
       80% { transform: translateX(5px); }
     }
 
+    .solution-image-box {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1.5px solid rgba(251, 191, 36, 0.35);
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .solution-image-box.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .solution-image-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-1);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .solution-thumb {
+      width: 100%;
+      max-height: 240px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #0b1120;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      cursor: zoom-in;
+      display: block;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .solution-thumb:hover {
+      transform: scale(1.015);
+      border-color: var(--gold-1);
+    }
+
+    .solution-missing-note {
+      padding: 16px;
+      border-radius: 10px;
+      background: rgba(11, 17, 32, 0.9);
+      border: 1px dashed rgba(251, 191, 36, 0.4);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .solution-missing-note code {
+      color: #fde047;
+      font-family: Consolas, monospace;
+    }
+
+    /* =====================================================================
+       7. KATTA EKRANDA RASM KO‘RISH OYNASI (LIGHTBOX)
+       ===================================================================== */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 10, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 250;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .lightbox-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 94vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transform: scale(0.9);
+      transition: transform 0.3s var(--ease-smooth);
+    }
+
+    .lightbox-overlay.active .lightbox-content {
+      transform: scale(1);
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 2px solid rgba(251, 191, 36, 0.5);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.95);
+      background: #0b1120;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 260;
+      transition: all 0.25s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--error);
+      border-color: var(--error);
+      transform: rotate(90deg);
+    }
+
     .empty-message {
       text-align: center;
       padding: 40px 20px;
@@ -814,7 +971,7 @@
     }
 
     /* =====================================================================
-       7. HARAKATNI KAMAYTIRISH SOZLAMASI (PREFERS-REDUCED-MOTION)
+       8. HARAKATNI KAMAYTIRISH SOZLAMASI (PREFERS-REDUCED-MOTION)
        ===================================================================== */
     @media (prefers-reduced-motion: reduce) {
       *,
@@ -829,9 +986,186 @@
         display: none;
       }
     }
+
+    body[data-theme="light"] {
+      --gold-1: #92400e;
+      --gold-2: #d97706;
+      --gold-glow: rgba(217, 119, 6, 0.28);
+      --door-frame-bg: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      color-scheme: light;
+      background-color: #f1f5f9;
+      color: #1e293b;
+    }
+
+    body[data-theme="light"] .scene-backdrop {
+      background:
+        radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.13) 0%, transparent 55%),
+        radial-gradient(circle at 15% 40%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 40%, rgba(168, 85, 247, 0.07) 0%, transparent 45%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2f7 60%, #e2e8f0 100%);
+    }
+
+    body[data-theme="light"] .floor-grid {
+      background-image:
+        linear-gradient(to right, rgba(180, 83, 9, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(180, 83, 9, 0.07) 1px, transparent 1px);
+    }
+
+    body[data-theme="light"] h1 {
+      background: linear-gradient(180deg, #78350f 0%, #b45309 55%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(180, 83, 9, 0.16));
+    }
+
+    body[data-theme="light"] .badge-top {
+      background: rgba(217, 119, 6, 0.1);
+      border-color: rgba(180, 83, 9, 0.3);
+    }
+
+    body[data-theme="light"] .scoreboard {
+      background: rgba(255, 255, 255, 0.82);
+      border-color: rgba(180, 83, 9, 0.2);
+      border-top-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12), inset 0 1px 0 #fff;
+    }
+
+    body[data-theme="light"] .score-badge {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(217, 119, 6, 0.12));
+      border-color: rgba(180, 83, 9, 0.28);
+    }
+
+    body[data-theme="light"] .control-btn {
+      background: rgba(255, 255, 255, 0.75);
+      border-color: rgba(100, 116, 139, 0.3);
+    }
+
+    body[data-theme="light"] .control-btn:hover {
+      background: rgba(217, 119, 6, 0.12);
+      border-color: #d97706;
+      color: #92400e;
+    }
+
+    body[data-theme="light"] .door-wrapper {
+      border-color: rgba(180, 83, 9, 0.24);
+      box-shadow:
+        0 16px 30px rgba(15, 23, 42, 0.2),
+        0 0 0 3px #f1f5f9,
+        0 0 0 4px rgba(180, 83, 9, 0.12),
+        inset 0 4px 10px rgba(255, 255, 255, 0.8);
+    }
+
+    body[data-theme="light"] .door-wrapper:hover {
+      border-color: rgba(217, 119, 6, 0.75);
+      box-shadow:
+        0 22px 40px rgba(15, 23, 42, 0.24),
+        0 0 26px var(--gold-glow),
+        inset 0 4px 12px rgba(255, 255, 255, 0.9);
+    }
+
+    body[data-theme="light"] .modal-overlay {
+      background: rgba(30, 41, 59, 0.32);
+    }
+
+    body[data-theme="light"] .modal-container {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.99), rgba(241, 245, 249, 0.99));
+      border-color: rgba(180, 83, 9, 0.28);
+      border-top-color: #fff;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.28), 0 0 36px rgba(217, 119, 6, 0.12);
+    }
+
+    body[data-theme="light"] .modal-header,
+    body[data-theme="light"] .modal-footer {
+      background: rgba(226, 232, 240, 0.72);
+      border-color: rgba(100, 116, 139, 0.18);
+    }
+
+    body[data-theme="light"] .modal-title {
+      background: linear-gradient(to right, #92400e, #d97706);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body[data-theme="light"] .close-btn {
+      background: #fff;
+      border-color: rgba(100, 116, 139, 0.25);
+      color: #334155;
+    }
+
+    body[data-theme="light"] .question-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(100, 116, 139, 0.2);
+      box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+
+    body[data-theme="light"] .question-text {
+      color: #1e293b;
+    }
+
+    body[data-theme="light"] .option-btn {
+      background: linear-gradient(180deg, #fff 0%, #f1f5f9 100%);
+      border-color: rgba(100, 116, 139, 0.28);
+      border-bottom-color: #cbd5e1;
+      color: #1e293b;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    body[data-theme="light"] .option-btn:hover:not(:disabled) {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+    }
+
+    body[data-theme="light"] .option-btn.correct {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-bottom-color: #16a34a;
+      color: #166534;
+    }
+
+    body[data-theme="light"] .option-btn.wrong {
+      background: linear-gradient(180deg, #fee2e2 0%, #fecaca 100%);
+      border-bottom-color: #dc2626;
+      color: #991b1b;
+    }
+
+    body[data-theme="light"] .solution-image-box {
+      background: #f8fafc;
+      border-color: rgba(180, 83, 9, 0.24);
+    }
+
+    body[data-theme="light"] .solution-thumb {
+      background: #fff;
+      border-color: rgba(100, 116, 139, 0.2);
+    }
+
+    body[data-theme="light"] .solution-missing-note {
+      background: #fff;
+      border-color: rgba(180, 83, 9, 0.35);
+    }
+
+    body[data-theme="light"] .solution-missing-note code {
+      color: #92400e;
+    }
+
+    body[data-theme="light"] .lightbox-overlay {
+      background: rgba(15, 23, 42, 0.82);
+    }
+
+    body[data-theme="light"] .lightbox-img {
+      background: #fff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    body[data-theme="light"] .lightbox-close {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(100, 116, 139, 0.35);
+      color: #1e293b;
+    }
   </style>
 </head>
-<body>
+<body data-theme="dark">
 
   <!-- FON SAHNASI -->
   <div class="scene-backdrop" aria-hidden="true">
@@ -844,7 +1178,7 @@
   <header>
     <span class="badge-top">Interaktiv 3D Kvest</span>
     <h1>14 Sehrli Eshik — Matematika</h1>
-    <p class="subtitle">Har bir eshik ortida 3 tadan murakkab matematika masalasi yashiringan!</p>
+    <p class="subtitle">Tenglamalar sistemasi bo‘yicha 1–10-eshiklar savollari tayyor!</p>
     <div class="scoreboard">
       <div class="score-item">
         <span>Umumiy ball:</span>
@@ -852,9 +1186,10 @@
       </div>
       <div class="score-item">
         <span>Eshiklar:</span>
-        <span class="score-badge" id="completedDoorsDisplay">0 / 14</span>
+        <span class="score-badge" id="completedDoorsDisplay">0 / 7</span>
       </div>
       <button class="control-btn" id="soundToggleBtn" title="Ovoz effektlarini yoqish/o‘chirish">🔊 Ovoz: Yoqilgan</button>
+      <button class="control-btn" id="themeToggleBtn" type="button" aria-pressed="false" title="Yorug‘ rejimga o‘tish">☀️ Yorug‘ rejim</button>
       <button class="control-btn" id="resetGameBtn" title="Barcha natijalarni noldan boshlash">Qayta boshlash</button>
     </div>
   </header>
@@ -869,7 +1204,7 @@
     <div class="modal-container">
       <div class="modal-header">
         <div class="modal-title" id="modalTitle">1-eshik savollari</div>
-        <button class="close-btn" id="closeModalBtn" aria-label="Yopish">&times;</button>
+        <button class="close-btn" id="closeModalBtn" aria-label="Yopish" type="button"></button>
       </div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-footer">
@@ -879,255 +1214,226 @@
     </div>
   </div>
 
+  <!-- KATTA EKRANDA YECHIM RASMINI KO‘RISH OYNASI -->
+  <div class="lightbox-overlay" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Yechim rasmi">
+    <button class="lightbox-close" id="closeLightboxBtn" aria-label="Rasmni yopish">&times;</button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightboxImg" src="" alt="Misolning to‘g‘ri ishlanishi">
+    </div>
+  </div>
+
   <script>
     /* =====================================================================
-       SHU YERDAN SAVOLLARNI O‘ZGARTIRISHINGIZ MUMKIN (MA'LUMOTLAR BLOKI)
-       1 dan 14 gacha bo‘lgan har bir eshik uchun 3 tadan savol.
+       SHU YERDAN SAVOLLAR VA YECHIM RASMLARINI O‘ZGARTIRISHINGIZ MUMKIN
+       1–7-eshiklar uchun tenglamalar sistemasi savollari (1-dan 3-gacha).
+       8–14-eshiklar keyingi bosqichda qo‘shiladi.
        togriJavob: 0 = A, 1 = B, 2 = C, 3 = D
        ===================================================================== */
-    const ESHIK_SAVOLLARI = {
-      1: [
-        {
-          savol: "1) (18.4 - 6.9) × 1.5 + 4.25 ifodaning qiymatini toping.",
-          variantlar: ["20.75", "21.5", "22.25", "19.8"],
-          togriJavob: 1
-        },
-        {
-          savol: "2) 3(2x - 5) - 2(4x - 9) = 7 tenglamadan x ni toping.",
-          variantlar: ["2", "-1.5", "-2", "5"],
-          togriJavob: 2
-        },
-        {
-          savol: "3) |2x - 7| = 11 tenglama ildizlarining ko‘paytmasini toping.",
-          variantlar: ["18", "-14", "9", "-18"],
-          togriJavob: 3
-        }
-      ],
-      2: [
-        {
-          savol: "1) (2⁵ × 8²) ÷ 4⁴ ifodani soddalashtiring.",
-          variantlar: ["8", "2", "4", "16"],
-          togriJavob: 0
-        },
-        {
-          savol: "2) (3/4 + 5/6) : (19/12 - 1/3) hisoblang.",
-          variantlar: ["15/19", "19/15", "19/12", "5/4"],
-          togriJavob: 1
-        },
-        {
-          savol: "3) Agar x + 1/x = 5 bo‘lsa, x² + 1/x² ning qiymatini toping.",
-          variantlar: ["25", "27", "23", "21"],
-          togriJavob: 2
-        }
-      ],
-      3: [
-        {
-          savol: "1) To‘g‘ri to‘rtburchakning perimetri 48 sm, uzunligi enidan 3 marta katta. Yuzini toping.",
-          variantlar: ["144 sm²", "81 sm²", "120 sm²", "108 sm²"],
-          togriJavob: 3
-        },
-        {
-          savol: "2) Kvadratning diagonali 10√2 sm bo‘lsa, uning yuzi nechaga teng?",
-          variantlar: ["100 sm²", "50 sm²", "200 sm²", "25√2 sm²"],
-          togriJavob: 0
-        },
-        {
-          savol: "3) Katetlari 9 sm va 12 sm bo‘lgan to‘g‘ri burchakli uchburchakning gipotenuzasiga tushirilgan balandligini toping.",
-          variantlar: ["6.4 sm", "7.2 sm", "7.5 sm", "8 sm"],
-          togriJavob: 1
-        }
-      ],
-      4: [
-        {
-          savol: "1) Tovar narxi avval 20% ga oshirildi, keyin yangi narx 20% ga arzonlashtirildi. Boshlang‘ich narx qanday o‘zgardi?",
-          variantlar: ["O‘zgarmadi", "4% ga oshdi", "4% ga kamaydi", "2% ga kamaydi"],
-          togriJavob: 2
-        },
-        {
-          savol: "2) 45 litr 20% li tuz eritmasiga 15 litr toza suv qo‘shildi. Yangi eritmadagi tuz foizini toping.",
-          variantlar: ["12%", "16%", "18%", "15%"],
-          togriJavob: 3
-        },
-        {
-          savol: "3) 150 kg yangi uzilgan meva tarkibida 80% suv bor. Quritilgandan so‘ng suv 25% qoldi. Quruq meva necha kg bo‘ladi?",
-          variantlar: ["40 kg", "30 kg", "45 kg", "50 kg"],
-          togriJavob: 0
-        }
-      ],
-      5: [
-        {
-          savol: "1) Bir usta ishni 6 kunda, ikkinchisi 12 kunda bajaradi. Ikkalasi birga ishlasa, ishning 3/4 qismini necha kunda bajaradi?",
-          variantlar: ["4 kun", "3 kun", "4.5 kun", "2.5 kun"],
-          togriJavob: 1
-        },
-        {
-          savol: "2) Hovuzga birinchi quvur 4 soatda suv to‘ldiradi, ikkinchi quvur 6 soatda bo‘shatadi. Ikkalasi birga ochilsa, bo‘sh hovuz qancha vaqtda to‘ladi?",
-          variantlar: ["10 soat", "8 soat", "12 soat", "2.4 soat"],
-          togriJavob: 2
-        },
-        {
-          savol: "3) 6 ta ishchi 8 kunda 240 ta detal tayyorlaydi. 9 ta ishchi 5 kunda nechta detal tayyorlaydi?",
-          variantlar: ["200 ta", "250 ta", "180 ta", "225 ta"],
-          togriJavob: 3
-        }
-      ],
-      6: [
-        {
-          savol: "1) x² - 9x + 20 = 0 kvadrat tenglamaning ildizlari yig‘indisi va ko‘paytmasini toping.",
-          variantlar: ["Yig‘indi 9, ko‘paytma 20", "Yig‘indi -9, ko‘paytma 20", "Yig‘indi 20, ko‘paytma 9", "Yig‘indi 9, ko‘paytma -20"],
-          togriJavob: 0
-        },
-        {
-          savol: "2) Agar f(x) = 2x² - 3x + 1 bo‘lsa, f(-2) ning qiymatini hisoblang.",
-          variantlar: ["13", "15", "3", "-1"],
-          togriJavob: 1
-        },
-        {
-          savol: "3) √(12 + √(13 + √9)) ifodaning qiymatini hisoblang.",
-          variantlar: ["5", "3", "4", "6"],
-          togriJavob: 2
-        }
-      ],
-      7: [
-        {
-          savol: "1) Qayiq oqim bo‘ylab 36 km ni 2 soatda, oqimga qarshi 36 km ni 3 soatda suzdi. Daryo oqimi tezligini toping.",
-          variantlar: ["2 km/soat", "4 km/soat", "15 km/soat", "3 km/soat"],
-          togriJavob: 3
-        },
-        {
-          savol: "2) Avtomobil yo‘lning birinchi yarmini 60 km/soat, ikkinchi yarmini 40 km/soat tezlik bilan bosib o‘tdi. Butun yo‘ldagi o‘rtacha tezlikni toping.",
-          variantlar: ["48 km/soat", "50 km/soat", "52 km/soat", "45 km/soat"],
-          togriJavob: 0
-        },
-        {
-          savol: "3) Poyezd 72 km/soat tezlik bilan harakatlanib, 20 soniyada 300 m uzunlikdagi ko‘prikdan to‘liq o‘tdi. Poyezd uzunligini toping.",
-          variantlar: ["120 m", "100 m", "150 m", "80 m"],
-          togriJavob: 1
-        }
-      ],
-      8: [
-        {
-          savol: "1) Arifmetik progressiyada a₁ = 5 va d = 4. Dastlabki 10 ta hadining yig‘indisini toping.",
-          variantlar: ["210", "190", "230", "240"],
-          togriJavob: 2
-        },
-        {
-          savol: "2) Kubning barcha qirralari yig‘indisi 96 sm bo‘lsa, uning hajmini toping.",
-          variantlar: ["64 sm³", "128 sm³", "256 sm³", "512 sm³"],
-          togriJavob: 3
-        },
-        {
-          savol: "3) 7¹⁰⁰ sonining oxirgi raqami qaysi raqam bilan tugaydi?",
-          variantlar: ["1", "7", "9", "3"],
-          togriJavob: 0
-        }
-      ],
-      9: [
-        {
-          savol: "1) Agar a + b = 11 va ab = 24 bo‘lsa, a² + b² ni toping.",
-          variantlar: ["97", "73", "121", "49"],
-          togriJavob: 1
-        },
-        {
-          savol: "2) (53² - 47²) / (25² - 15²) kasrni qisqartirib qiymatini toping.",
-          variantlar: ["2.5", "1.2", "1.5", "3"],
-          togriJavob: 2
-        },
-        {
-          savol: "3) { 2x + y = 13; 3x - y = 12 } tenglamalar sistemasidan x · y ko‘paytmani toping.",
-          variantlar: ["18", "12", "20", "15"],
-          togriJavob: 3
-        }
-      ],
-      10: [
-        {
-          savol: "1) 1 dan 100 gacha bo‘lgan sonlar ichida 3 ga ham, 5 ga ham bo‘linadigan nechta son bor?",
-          variantlar: ["6 ta", "7 ta", "33 ta", "20 ta"],
-          togriJavob: 0
-        },
-        {
-          savol: "2) Sinfdagi 25 o‘quvchidan 16 tasi ingliz tilini, 14 tasi rus tilini biladi. Har bir o‘quvchi kamida bitta tilni bilsa, nechta o‘quvchi har ikkala tilni biladi?",
-          variantlar: ["4 tasi", "5 tasi", "6 tasi", "9 tasi"],
-          togriJavob: 1
-        },
-        {
-          savol: "3) 5 ta turli kitobni javonga necha xil usul bilan terish mumkin?",
-          variantlar: ["25 xil", "60 xil", "120 xil", "100 xil"],
-          togriJavob: 2
-        }
-      ],
-      11: [
-        {
-          savol: "1) Muntazam sakkizburchakning bitta ichki burchagi necha gradusga teng?",
-          variantlar: ["120°", "140°", "150°", "135°"],
-          togriJavob: 3
-        },
-        {
-          savol: "2) Doiraning radiusi 3 marta orttirilsa, uning yuzi necha marta ortadi?",
-          variantlar: ["9 marta", "3 marta", "6 marta", "12 marta"],
-          togriJavob: 0
-        },
-        {
-          savol: "3) Rombning diagonallari 12 sm va 16 sm bo‘lsa, uning perimetrini toping.",
-          variantlar: ["56 sm", "40 sm", "48 sm", "28 sm"],
-          togriJavob: 1
-        }
-      ],
-      12: [
-        {
-          savol: "1) Uchta sonning nisbati 2 : 3 : 5 kabi, o‘rta arifmetigi esa 40 ga teng. Eng katta va eng kichik sonlar ayirmasini toping.",
-          variantlar: ["24", "48", "36", "30"],
-          togriJavob: 2
-        },
-        {
-          savol: "2) Kitobning 3/8 qismi o‘qilgach, yana 45 bet o‘qilsa, kitobning yarmidan 5 bet ko‘p o‘qilgan bo‘ladi. Kitobda nechta bet bor?",
-          variantlar: ["360 bet", "400 bet", "280 bet", "320 bet"],
-          togriJavob: 3
-        },
-        {
-          savol: "3) 240 sonining 35% i 180 sonining 20% idan nechtaga ko‘p?",
-          variantlar: ["48 taga", "36 taga", "54 taga", "42 taga"],
-          togriJavob: 0
-        }
-      ],
-      13: [
-        {
-          savol: "1) 3ˣ⁺¹ = 81 tenglamani yeching.",
-          variantlar: ["x = 4", "x = 3", "x = 2", "x = 5"],
-          togriJavob: 1
-        },
-        {
-          savol: "2) Geometrik progressiyada b₁ = 3 va q = 2. Uning 6-hadini toping.",
-          variantlar: ["48", "64", "96", "192"],
-          togriJavob: 2
-        },
-        {
-          savol: "3) (x - 2)(x + 5) < 0 tengsizlik nechta butun yechimga ega?",
-          variantlar: ["4 ta", "5 ta", "7 ta", "6 ta"],
-          togriJavob: 3
-        }
-      ],
-      14: [
-        {
-          savol: "1) Velosipedchi 18 km/soat tezlik bilan yo‘lga chiqdi. 2 soatdan keyin uning ortidan 30 km/soat tezlik bilan mototsiklchi chiqdi. Mototsiklchi velosipedchini necha soatda quvib yetadi?",
-          variantlar: ["3 soatda", "2.5 soatda", "4 soatda", "2 soatda"],
-          togriJavob: 0
-        },
-        {
-          savol: "2) Soat 15:00 da soatning minut va soat millari orasidagi burchak necha gradus bo‘ladi?",
-          variantlar: ["60°", "90°", "120°", "45°"],
-          togriJavob: 1
-        },
-        {
-          savol: "3) 12 ta traktor dalani 15 kunda haydaydi. Shu dalani 10 kunda haydab tugatish uchun yana nechta traktor qo‘shish kerak?",
-          variantlar: ["18 ta", "4 ta", "6 ta", "8 ta"],
-          togriJavob: 2
-        }
-      ]
-    };
+   const ESHIK_SAVOLLARI = {
+  1: [
+    {
+      savol: "1) { x + 2y = 3\n   { x² + xy = 2\ntenglamalar sistemasining yechimi bo‘ladigan y lar yig‘indisini toping?",
+      variantlar: ["4,5", "-4,5", "-9", "9"],
+      togriJavob: 0,
+      yechimRasm: "images/1-1.jpg"
+    },
+    {
+      savol: "2) { x³ - y³ = 54\n   { x - y = 3\ntenglamalar sistemasidan xy ning qiymatini toping.",
+      variantlar: ["-6", "-3", "3", "6"],
+      togriJavob: 2,
+      yechimRasm: "images/1-2.jpg"
+    },
+    {
+      savol: "3) { y - x = 4\n   { x² + y² = 26\ntenglamalar sistemasining barcha yechimlari yig‘indisini toping.",
+      variantlar: ["-6", "-4", "6", "0"],
+      togriJavob: 3,
+      yechimRasm: "images/1-3.jpg"
+    }
+  ],
+  2: [
+    {
+      savol: "1) { x² + xy = 9\n   { y² + xy = 16\ntenglamalar sistemasi nechta butun yechimga ega?",
+      variantlar: ["0 ta", "2 ta", "3 ta", "1 ta"],
+      togriJavob: 0,
+      yechimRasm: "images/2-1.jpg"
+    },
+    {
+      savol: "2) { x² + xy = 10\n   { y² + xy = 15\ntenglamalar sistemasidan xy ning qiymatini toping.",
+      variantlar: ["3", "4", "6", "36"],
+      togriJavob: 2,
+      yechimRasm: "images/2-2.jpg"
+    },
+    {
+      savol: "3) { x² - xy = 28\n   { y² - xy = -12\ntenglamalar sistemasidan barcha butun yechimlari ko‘paytmasini toping.",
+      variantlar: ["400", "21", "256", "441"],
+      togriJavob: 3,
+      yechimRasm: "images/2-3.jpg"
+    }
+  ],
+  3: [
+    {
+      savol: "1) { x + y + xy = -1\n   { x² + y² + xy = 3\ntenglamalar sistemasini butun yechimlarini yig‘indisini toping.",
+      variantlar: ["4", "0", "1", "2"],
+      togriJavob: 1,
+      yechimRasm: "images/3-1.jpg"
+    },
+    {
+      savol: "2) { x + y + xy = 7\n   { x² + y² + xy = 13\ntenglamalar sistemasini barcha butun yechimlarini ko‘paytmasi A bo‘lsa, (3/4)·A ni toping.",
+      variantlar: ["12", "9/4", "27/4", "3"],
+      togriJavob: 2,
+      yechimRasm: "images/3-2.jpg"
+    },
+    {
+      savol: "3) { xy + x + y = 7\n   { xy(x + y) = 12\ntenglamalar sistemasi barcha haqiqiy yechimlari yig‘indisini toping.",
+      variantlar: ["7", "4", "8", "3"],
+      togriJavob: 2,
+      yechimRasm: "images/3-3.jpg"
+    }
+  ],
+  4: [
+    {
+      savol: "1) { x³ - y³ = 19\n   { x² + y² + xy = 19\ntenglamalar sistemasi barcha haqiqiy yechimlari yig‘indisini toping.",
+      variantlar: ["5", "0", "-5", "6"],
+      togriJavob: 1,
+      yechimRasm: "images/4-1.jpg"
+    },
+    {
+      savol: "2) { x³ + y³ = 28\n   { x² + y² - xy = 7\ntenglamalar sistemasi nechta haqiqiy yechimga ega?",
+      variantlar: ["2 ta", "1 ta", "∅", "3 ta"],
+      togriJavob: 0,
+      yechimRasm: "images/4-2.jpg"
+    },
+    {
+      savol: "3) { √(x - y) + 6/√(x - y) = 5\n   { x(x - y) - 2 = 4\ntenglamalar sistemasidan xy ni toping.",
+      variantlar: ["1", "2", "3", "4"],
+      togriJavob: 1,
+      yechimRasm: "images/4-3.jpg"
+    }
+  ],
+  5: [
+    {
+      savol: "1) { 5x² + 6xy + 2y² = 89\n   { 2x² + 3xy + y² = 40\ntenglamalar sistemasi yechimlaridan y ning eng kichik qiymatini toping.",
+      variantlar: ["-11", "-2", "4", "7"],
+      togriJavob: 0,
+      yechimRasm: "images/5-1.jpg"
+    },
+    {
+      savol: "2) { x² + 1 = 2y\n   { y² + 1 = 2z\n   { z² + 1 = 2x\ntenglamalar sistemasidan x + 2y + 3z ning qiymatini toping.",
+      variantlar: ["0", "3", "6", "12"],
+      togriJavob: 2,
+      yechimRasm: "images/5-2.jpg"
+    },
+    {
+      savol: "3) { (x - 2)(x - 3)(y - 1)(y - 4) = 0\n   { (x² - 25)(y² - 5y) = 0\ntenglamalar sistemasi nechta haqiqiy yechimga ega?",
+      variantlar: ["4", "6", "8", "10"],
+      togriJavob: 2,
+      yechimRasm: "images/5-3.jpg"
+    }
+  ],
+  6: [
+    {
+      savol: "1) { x⁴ + x²y² + y⁴ = 91\n   { x² + xy + y² = 13\ntenglamalar sistemasining barcha yechimlari yig‘indisini toping.",
+      variantlar: ["0", "4", "6", "-3"],
+      togriJavob: 0,
+      yechimRasm: "images/6-1.jpg"
+    },
+    {
+      savol: "2) { x⁴ + x²y² + y⁴ = 133\n   { x² - xy + y² = 7\ntenglamalar sistemasidan xy ni toping.",
+      variantlar: ["36", "6", "4", "16"],
+      togriJavob: 1,
+      yechimRasm: "images/6-2.jpg"
+    },
+    {
+      savol: "3) { x³ - y³ = 76\n   { 3x²y - 3xy² = 49\ntenglamalar sistemasidan y - x ning qiymatini toping.",
+      variantlar: ["-5", "-3", "3", "5"],
+      togriJavob: 1,
+      yechimRasm: "images/6-3.jpg"
+    }
+  ],
+  7: [
+    {
+      savol: "1) { x - 2y = 3\n   { x² - xy + y² = 21\ntenglamalar sistemasi yechimi bo‘ladigan barcha y lar yig‘indisini toping.",
+      variantlar: ["-4", "-3", "3", "4"],
+      togriJavob: 1,
+      yechimRasm: "images/7-1.jpg"
+    },
+    {
+      savol: "2) { x - y = 4\n   { x² + 3y = 28\ntenglamalar sistemasining manfiy yechimlari (x₀; y₀) bo‘lsa, 2x₀ + y₀ ning qiymatini toping.",
+      variantlar: ["-32", "-28", "-20", "-9"],
+      togriJavob: 1,
+      yechimRasm: "images/7-2.jpg"
+    },
+    {
+      savol: "3) { x² - xy = 4\n   { yx² - y²x + y = 15\ntenglamalar sistemasi nechta haqiqiy yechimga ega?",
+      variantlar: ["∅", "1 ta", "2 ta", "3 ta"],
+      togriJavob: 2,
+      yechimRasm: "images/7-3.jpg"
+    }
+  ],
+  8: [
+    {
+      savol: "1) { x + y + xy = 5\n   { x² + y² + xy = 7\ntenglamalar sistemasini butun yechimlarini ko‘paytmasini toping.",
+      variantlar: ["4", "2", "0", "6"],
+      togriJavob: 0,
+      yechimRasm: "images/8-1.jpg"
+    },
+    {
+      savol: "2) { x/y + x + y = 9\n   { x/y (x + y) = 20\ntenglamalar sistemasidan (x₁ + y₁) · (x₂ + y₂) ni toping. (Bunda (x₁; y₁) va (x₂; y₂) juftliklar tenglamani haqiqiy ildizlari.)",
+      variantlar: ["4", "12", "20", "25"],
+      togriJavob: 2,
+      yechimRasm: "images/8-2.jpg"
+    },
+    {
+      savol: "3) { x³ - y³ = 7\n   { x² + y² + xy = 7\ntenglamalar sistemasi barcha haqiqiy yechimlari ko‘paytmasini toping.",
+      variantlar: ["7", "2", "49", "4"],
+      togriJavob: 3,
+      yechimRasm: "images/8-3.jpg"
+    }
+  ],
+  9: [
+    {
+      savol: "1) { x + y + 4/(x - y) = 9\n   { x - y + 4/(x + y) = 5\ntenglamalar sistemasidan y/x nisbatni toping.",
+      variantlar: ["1/5", "2/9", "1/4", "2/7"],
+      togriJavob: 3,
+      yechimRasm: "images/9-1.jpg"
+    },
+    {
+      savol: "2) { xy + x + y = 14\n   { x²y + xy² = 48\ntenglamalar sistemasidan xy ning eng katta qiymatini ko‘rsating.",
+      variantlar: ["6", "8", "9", "10"],
+      togriJavob: 1,
+      yechimRasm: "images/9-2.jpg"
+    },
+    {
+      savol: "3) { x² + 9 = 6y\n   { y² + 9 = 6z\n   { z² + 9 = 6x\ntenglamalar sistemasidan 3xyz ning qiymatini toping.",
+      variantlar: ["27", "81", "36", "0"],
+      togriJavob: 1,
+      yechimRasm: "images/9-3.jpg"
+    }
+  ],
+  10: [
+    {
+      savol: "1) { x + y = 6\n   { xy - z² = 9\ntenglamalar sistemasidan x + 2y - 3z ning qiymatini toping.",
+      variantlar: ["11", "7", "15", "9"],
+      togriJavob: 3,
+      yechimRasm: "images/10-1.jpg"
+    },
+    {
+      savol: "2) { x³ - y³ = 54\n   { x - y = 3\ntenglamalar sistemasidan xy ning qiymatini toping.",
+      variantlar: ["-6", "-3", "3", "6"],
+      togriJavob: 2,
+      yechimRasm: "images/10-2.jpg"
+    },
+    {
+      savol: "3) { x³ - y³ = 3\n   { x⁶ - y⁶ = 21\nbo‘lsa, x⁹ + y⁹ ning qiymatini toping.",
+      variantlar: ["123", "129", "133", "143"],
+      togriJavob: 2,
+      yechimRasm: "images/10-3.jpg"
+    }
+  ],
+};
 
     /* =====================================================================
-       OVOZ EFFEKTLARI TIZIMI (BIRINCHI QARSAK VA TUTUTUTU)
+       OVOZ EFFEKTLARI TIZIMI (ESHIK G‘IICHI, QARSAK VA TUTUTUTU)
        ===================================================================== */
     let soundEnabled = true;
     let audioCtx = null;
@@ -1145,7 +1451,67 @@
       return audioCtx;
     }
 
-    // 1. To‘g‘ri javobda: Birinchi versiyadagi qarsak (olqish) va g‘alaba ohangi
+    // 0. Eshik ochilganda: Haqiqiy eshik oshiq-mo‘shig‘idek "g‘iiich" ovozi
+    function playDoorCreakSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const dur = 0.62;
+
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const lfo = ctx.createOscillator();
+      const lfoGain = ctx.createGain();
+      const bandpass = ctx.createBiquadFilter();
+      const mainGain = ctx.createGain();
+
+      osc1.type = 'sawtooth';
+      osc2.type = 'triangle';
+
+      osc1.frequency.setValueAtTime(175, now);
+      osc1.frequency.linearRampToValueAtTime(240, now + 0.18);
+      osc1.frequency.linearRampToValueAtTime(195, now + 0.38);
+      osc1.frequency.exponentialRampToValueAtTime(135, now + dur);
+
+      osc2.frequency.setValueAtTime(262, now);
+      osc2.frequency.linearRampToValueAtTime(358, now + 0.18);
+      osc2.frequency.linearRampToValueAtTime(290, now + 0.38);
+      osc2.frequency.exponentialRampToValueAtTime(202, now + dur);
+
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(24, now);
+      lfoGain.gain.setValueAtTime(14, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc1.frequency);
+
+      bandpass.type = 'bandpass';
+      bandpass.frequency.setValueAtTime(520, now);
+      bandpass.frequency.linearRampToValueAtTime(760, now + 0.22);
+      bandpass.frequency.linearRampToValueAtTime(430, now + dur);
+      bandpass.Q.value = 3.2;
+
+      mainGain.gain.setValueAtTime(0.001, now);
+      mainGain.gain.linearRampToValueAtTime(0.22, now + 0.05);
+      mainGain.gain.setValueAtTime(0.20, now + 0.36);
+      mainGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      osc1.connect(bandpass);
+      osc2.connect(bandpass);
+      bandpass.connect(mainGain);
+      mainGain.connect(ctx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      lfo.start(now);
+
+      osc1.stop(now + dur + 0.02);
+      osc2.stop(now + dur + 0.02);
+      lfo.stop(now + dur + 0.02);
+    }
+
+    // 1. To‘g‘ri javobda: Qarsak va g‘alaba ohangi
     function playApplauseSound() {
       if (!soundEnabled) return;
       const ctx = getAudioContext();
@@ -1256,10 +1622,36 @@
     const footerCloseBtn = document.getElementById('footerCloseBtn');
     const resetGameBtn = document.getElementById('resetGameBtn');
     const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+    const imageLightbox = document.getElementById('imageLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightboxBtn = document.getElementById('closeLightboxBtn');
 
     let userAnswers = {};
     let activeDoorNumber = null;
     let openDoorTimer = null;
+
+    function openLightbox(src, altText) {
+      if (!src) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = altText || "Misolning to‘g‘ri ishlanishi";
+      imageLightbox.classList.add('active');
+    }
+
+    function closeLightbox() {
+      imageLightbox.classList.remove('active');
+      setTimeout(() => {
+        if (!imageLightbox.classList.contains('active')) {
+          lightboxImg.src = '';
+        }
+      }, 250);
+    }
+
+    closeLightboxBtn.addEventListener('click', closeLightbox);
+    imageLightbox.addEventListener('click', (e) => {
+      if (e.target === imageLightbox) closeLightbox();
+    });
 
     soundToggleBtn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
@@ -1270,6 +1662,31 @@
       } else {
         soundToggleBtn.textContent = '🔇 Ovoz: O‘chirilgan';
         soundToggleBtn.classList.add('muted');
+      }
+    });
+
+    function applyTheme(theme) {
+      const isLight = theme === 'light';
+      document.body.dataset.theme = isLight ? 'light' : 'dark';
+      themeToggleBtn.textContent = isLight ? '🌙 Tungi rejim' : '☀️ Yorug‘ rejim';
+      themeToggleBtn.title = isLight ? 'Tungi rejimga o‘tish' : 'Yorug‘ rejimga o‘tish';
+      themeToggleBtn.setAttribute('aria-pressed', String(isLight));
+    }
+
+    try {
+      applyTheme(localStorage.getItem('eshik-theme') === 'light' ? 'light' : 'dark');
+    } catch (error) {
+      console.warn('Mavzu sozlamasini yuklab bo‘lmadi:', error);
+      applyTheme('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const nextTheme = document.body.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem('eshik-theme', nextTheme);
+      } catch (error) {
+        console.warn('Mavzu sozlamasini saqlab bo‘lmadi:', error);
       }
     });
 
@@ -1335,6 +1752,7 @@
       activeDoorNumber = doorNum;
 
       getAudioContext();
+      playDoorCreakSound();
       doorElement.classList.add('is-open');
 
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1345,6 +1763,39 @@
       }, delay);
     }
 
+    function buildSolutionImageBox(questionObj, doorNum, qIndex) {
+      const box = document.createElement('div');
+      box.className = 'solution-image-box';
+
+      if (!questionObj.yechimRasm) return box;
+
+      const label = document.createElement('div');
+      label.className = 'solution-image-label';
+      label.innerHTML = `<span>To‘g‘ri ishlanish rasmi</span><span>🔍 Katta ekranda ochish</span>`;
+
+      const img = document.createElement('img');
+      img.className = 'solution-thumb';
+      img.src = questionObj.yechimRasm;
+      img.alt = `${doorNum}-eshik ${qIndex + 1}-savol yechimi`;
+
+      img.addEventListener('click', () => {
+        openLightbox(questionObj.yechimRasm, `${doorNum}-eshik ${qIndex + 1}-savol yechimi`);
+      });
+
+      img.addEventListener('error', () => {
+        img.style.display = 'none';
+        label.innerHTML = `<span>Yechim rasmi fayli hali qo‘shilmagan</span><span>${questionObj.yechimRasm}</span>`;
+        const note = document.createElement('div');
+        note.className = 'solution-missing-note';
+        note.innerHTML = `Rasmni <code>${questionObj.yechimRasm}</code> manziliga joylashtiring — shunda bu yerda rasm chiqadi va ustiga bosib katta ekranda ko‘rish mumkin bo‘ladi.`;
+        box.appendChild(note);
+      });
+
+      box.appendChild(label);
+      box.appendChild(img);
+      return box;
+    }
+
     function openQuestionModal(doorNum) {
       modalTitle.textContent = `${doorNum}-eshik savollari`;
       modalBody.innerHTML = '';
@@ -1353,8 +1804,8 @@
       const questions = ESHIK_SAVOLLARI[doorNum];
 
       if (!Array.isArray(questions) || questions.length === 0) {
-        modalBody.innerHTML = `<div class="empty-message">Bu eshikda hozircha savol yo‘q.</div>`;
-        doorScoreInfo.textContent = `Ushbu eshikda savol mavjud emas`;
+        modalBody.innerHTML = `<div class="empty-message">Bu eshik savollari keyingi bosqichda qo‘shiladi.</div>`;
+        doorScoreInfo.textContent = `Ushbu eshikda hozircha savol yo‘q`;
       } else {
         questions.forEach((q, qIndex) => {
           const card = document.createElement('div');
@@ -1372,6 +1823,8 @@
 
           const optionsDiv = document.createElement('div');
           optionsDiv.className = 'options-list';
+
+          const solutionBox = buildSolutionImageBox(q, doorNum, qIndex);
 
           q.variantlar.forEach((optText, optIndex) => {
             const btn = document.createElement('button');
@@ -1391,13 +1844,18 @@
             }
 
             btn.addEventListener('click', () => {
-              handleOptionSelect(doorNum, qIndex, optIndex, q, optionsDiv);
+              handleOptionSelect(doorNum, qIndex, optIndex, q, optionsDiv, solutionBox);
             });
 
             optionsDiv.appendChild(btn);
           });
 
+          if (isAnswered && savedChoice !== q.togriJavob && q.yechimRasm) {
+            solutionBox.classList.add('visible');
+          }
+
           card.appendChild(optionsDiv);
+          card.appendChild(solutionBox);
           modalBody.appendChild(card);
         });
 
@@ -1407,7 +1865,7 @@
       questionModal.classList.add('active');
     }
 
-    function handleOptionSelect(doorNum, qIndex, selectedIdx, questionObj, optionsContainer) {
+    function handleOptionSelect(doorNum, qIndex, selectedIdx, questionObj, optionsContainer, solutionBox) {
       const answerKey = `${doorNum}-${qIndex}`;
       if (userAnswers[answerKey] !== undefined) return;
 
@@ -1419,6 +1877,9 @@
         playApplauseSound();
       } else {
         playTutututuSound();
+        if (questionObj.yechimRasm && solutionBox) {
+          solutionBox.classList.add('visible');
+        }
       }
 
       buttons.forEach((btn, idx) => {
@@ -1455,12 +1916,14 @@
       let totalQuestions = 0;
       let totalCorrect = 0;
       let completedDoors = 0;
+      let activeDoorsCount = 0;
 
       for (let doorNum = 1; doorNum <= TOTAL_DOORS; doorNum++) {
         const questions = ESHIK_SAVOLLARI[doorNum];
         const doorEl = document.querySelector(`.door-wrapper[data-door="${doorNum}"]`);
 
         if (Array.isArray(questions) && questions.length > 0) {
+          activeDoorsCount++;
           totalQuestions += questions.length;
           let answeredInDoor = 0;
 
@@ -1484,7 +1947,7 @@
       }
 
       totalScoreDisplay.textContent = `${totalCorrect} / ${totalQuestions}`;
-      completedDoorsDisplay.textContent = `${completedDoors} / ${TOTAL_DOORS}`;
+      completedDoorsDisplay.textContent = `${completedDoors} / ${activeDoorsCount}`;
     }
 
     function updateDoorFooterScore(doorNum) {
@@ -1504,8 +1967,12 @@
       if (e.target === questionModal) closeQuestionModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && questionModal.classList.contains('active')) {
-        closeQuestionModal();
+      if (e.key === 'Escape') {
+        if (imageLightbox.classList.contains('active')) {
+          closeLightbox();
+        } else if (questionModal.classList.contains('active')) {
+          closeQuestionModal();
+        }
       }
     });
 

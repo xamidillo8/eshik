@@ -5,7 +5,7 @@ Ushbu loyiha bitta `index.html` faylidan iborat interaktiv o‘quv veb-sayti bo�
 ---
 
 ## Asosiy imkoniyatlar
-* **8 ta 3D eshik:** `perspective` va `rotateY` yordamida ochilish animatsiyasi, sichqoncha yaqinlashganda (hover) yorishish va ko‘tarilish effekti, eshik ortidan yorug‘lik chiqishi.
+* **14 ta 3D eshik:** `perspective` va `rotateY` yordamida ochilish animatsiyasi, sichqoncha yaqinlashganda (hover) yorishish va ko‘tarilish effekti, eshik ortidan yorug‘lik chiqishi.
 * **Savollar animatsiyasi:** Eshik ochilganda savollar kartochkasi kattalashib (`scale`), pastdan yuqoriga (`translateY`) va silliq (`opacity`) paydo bo‘ladi; bir nechta savol bo‘lsa, ketma-ket (`stagger`) chiqadi.
 * **Darhol tekshirish va izoh:** To‘g‘ri javobda yashil rang va sakrash (`bounce`), noto‘g‘ri javobda qizil rang va titrash (`shake`) effekti hamda tushuntirish izohi ko‘rsatiladi.
 * **Ball hisobi va holat:** Umumiy to‘g‘ri javoblar soni, ochilgan/bajarilgan eshiklar hisobi va **Qayta boshlash** tugmasi mavjud.
@@ -31,3 +31,12 @@ const ESHIK_SAVOLLARI = {
     }
   ]
 };
+"
+7: [],
+      8: [],
+      9: [],
+      10: [],
+      11: [],
+      12: [],
+      13: [],
+      14: []"
